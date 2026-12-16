@@ -72,7 +72,7 @@ sent once you stop clicking. Hold Shift to step a value by one. If the daemon
 cannot be reached the window says why and keeps trying.
 
 It talks to the same socket as the CLI, so it needs the same `zenbookd` group
-membership. It is built on [gpui](https://github.com/zed-industries/zed) and
+membership. It is built on [gpui](https://github.com/zed-industries/gpui) and
 runs on Wayland only.
 
 ## Config

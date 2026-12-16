@@ -44,15 +44,22 @@ fn main() {
             ..WindowOptions::default()
         };
 
-        match cx.open_window(options, |window, cx| {
-            cx.new(|cx| Dashboard::new(window, cx))
-        }) {
-            Ok(_) => cx.activate(true),
+        cx.spawn(async move |cx| {
+            let result = cx
+                .open_window(options, |window, cx| {
+                    cx.new(|cx| Dashboard::new(window, cx))
+                })
+                .await;
 
-            Err(err) => {
-                eprintln!("zenbookd-gui: could not open a window: {err:#}");
-                cx.quit();
+            match result {
+                Ok(_) => cx.update(|cx| cx.activate(true)),
+
+                Err(err) => {
+                    eprintln!("zenbookd-gui: could not open a window: {err:#}");
+                    cx.update(|cx| cx.quit());
+                }
             }
-        }
+        })
+        .detach();
     });
 }

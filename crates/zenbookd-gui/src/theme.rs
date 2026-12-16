@@ -1,6 +1,4 @@
-use std::sync::Arc;
-
-use gpui::{FontFeatures, Pixels, Rgba, WindowAppearance, px};
+use gpui::{FontFeatureTag, FontFeatures, Pixels, Rgba, WindowAppearance, px};
 
 const RADIUS_GROUP: f32 = 8.0;
 const RADIUS_CONTROL: f32 = 5.0;
@@ -28,7 +26,9 @@ pub fn radius_segment() -> Pixels {
 }
 
 pub fn tabular() -> FontFeatures {
-    FontFeatures(Arc::new(vec![("tnum".to_string(), 1)]))
+    const TABULAR_NUMBERS: FontFeatureTag = FontFeatureTag::expect_valid(*b"tnum");
+
+    FontFeatures::new([(TABULAR_NUMBERS, 1)])
 }
 
 #[derive(Clone, Copy, Debug)]
