@@ -284,6 +284,7 @@ fn main() -> ExitCode {
                 Err(_) => ExitCode::FAILURE,
             };
         }
+
         Commands::PixelRefresh {
             pattern,
             minutes,
@@ -293,9 +294,11 @@ fn main() -> ExitCode {
         Commands::Status => Request::GetStatus,
         Commands::SetLimit { limit } => Request::SetChargeLimit(*limit),
         Commands::Boost { stop } => Request::SetBoost(!stop),
+
         Commands::SetPeriodicCharge { state } => {
             Request::SetPeriodicFullCharge(*state == Toggle::On)
         }
+
         Commands::SetChargePeriod { days } => Request::SetFullChargePeriod(*days),
         Commands::SetChargeHold { minutes } => Request::SetFullChargeHold(*minutes),
         Commands::SetWifiPowerSave { state } => Request::SetWifiPowerSave(*state == Toggle::On),

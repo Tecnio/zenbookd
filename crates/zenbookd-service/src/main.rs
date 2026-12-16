@@ -132,6 +132,7 @@ fn load_initial_state() -> State {
                 Invalid(err) => {
                     log::error!("Invalid or malformed state file, starting fresh: {err}")
                 }
+
                 IoError(err) => log::error!("Failed to read state file, starting fresh: {err}"),
 
                 NotFound => log::debug!("No state file found, starting fresh"),

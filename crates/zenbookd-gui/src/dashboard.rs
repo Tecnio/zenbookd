@@ -537,6 +537,7 @@ impl Dashboard {
                     .child("Connecting to zenbookd…")
                     .into_any_element(),
             ],
+
             Link::Unreachable(fault) => {
                 vec![self.fault_card_body(theme, fault, cx).into_any_element()]
             }
