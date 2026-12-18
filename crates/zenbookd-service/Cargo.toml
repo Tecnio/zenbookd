@@ -22,7 +22,7 @@ toml = "1.2.3"
 
 chrono = { version = "0.4.46", features = ["serde"] }
 
-toml_edit = "0.25.21"
+toml_edit = "0.25.22"
 
 [dev-dependencies]
 tempfile = "3"
