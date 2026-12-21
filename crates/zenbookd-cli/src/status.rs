@@ -200,7 +200,7 @@ pub fn report(status: &ServiceStatus) {
             error,
             Some(
                 "The daemon may lack write access to the battery sysfs attribute. \
-                 Check that the udev rule from scripts/ is installed.",
+                 Check that the udev rule and service unit from scripts/ are installed.",
             ),
         );
     }

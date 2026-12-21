@@ -24,8 +24,6 @@ Environment=CONFIG_DIR=/etc/zenbookd
 Environment=STATE_DIR=/var/lib/zenbookd
 Environment=ZENBOOKD_SOCKET=/run/zenbookd/zenbookd.sock
 
-# Filesystem lockdown - ProtectKernelTunables makes /sys read-only, so punch a
-# hole for power_supply. DAC (udev g+w on the threshold attr) still limits writes.
 ProtectSystem=strict
 ProtectHome=yes
 PrivateTmp=yes
@@ -33,7 +31,7 @@ ProtectKernelTunables=yes
 ProtectKernelLogs=yes
 ProtectControlGroups=yes
 ProtectClock=yes
-ReadWritePaths=-/sys/class/power_supply
+ReadWritePaths=-/sys/class/power_supply/BAT0 -/sys/class/power_supply/BAT1 -/sys/class/power_supply/BATC -/sys/class/power_supply/BATT
 
 PrivateDevices=yes
 RestrictSUIDSGID=yes
