@@ -23,7 +23,7 @@ log = "0.4.35"
 
 env_logger = { version = "0.11.13", default-features = false, features = ["auto-color"] }
 
-thiserror = "2.0.21"
+thiserror = "2.0.27"
 
 serde = { version = "1.0.230", features = ["derive"] }
 
